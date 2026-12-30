@@ -1,0 +1,32 @@
+[package]
+name = "android-tv"
+version = "1.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "android_tv"
+path = "src/lib.rs"
+
+[[bin]]
+name = "plugin"
+path = "src/main.rs"
+
+[dependencies]
+jarvis-plugin-sdk = { git = "https://github.com/newfpv/YaJarvis", rev = "39354622904e103f2ba87820be292470f0109ea9", features = ["process"] }
+serde = "1"
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "io-util", "io-std"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+rsa = { version = "0.9", default-features = false, features = ["std", "u64_digit", "getrandom"] }
+sha1 = { version = "0.10", features = ["oid"] }
+base64 = "0.22"
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true
+debug = false
+incremental = false
+panic = "abort"

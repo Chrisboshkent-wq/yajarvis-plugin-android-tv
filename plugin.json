@@ -1,0 +1,97 @@
+{
+  "id": "android-tv",
+  "name": "Android TV (Mi Box)",
+  "version": "1.1.0",
+  "description": "Управляет приставкой Mi Box по ADB: открывает любые приложения по названию (Twitch, Lazy Media Deluxe, Зона, Кинопоиск и др.), включает видео с YouTube по названию или ссылке, пауза, продолжение, громкость, возврат на главный экран.",
+  "author": "local",
+  "kind": "rust",
+  "main": "plugin",
+  "arch": "arm64",
+  "api": 1,
+  "category": "media",
+  "icon": "play",
+  "provides": [
+    "tools",
+    "commands"
+  ],
+  "permissions": [
+    "commands",
+    "tools"
+  ],
+  "min_core": "0.11.0",
+  "settings": [
+    {
+      "key": "host",
+      "label": "IP-адрес Mi Box",
+      "type": "text",
+      "default": "192.168.0.3",
+      "hint": "Локальный адрес приставки в Wi-Fi"
+    },
+    {
+      "key": "port",
+      "label": "Порт ADB",
+      "type": "number",
+      "default": 5555,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "proxy",
+      "label": "Прокси для YouTube",
+      "type": "text",
+      "default": "http://127.0.0.1:10809",
+      "hint": "Локальный HTTP-прокси на станции; пусто — подключаться напрямую"
+    }
+  ],
+  "actions": [
+    {
+      "id": "search",
+      "label": "Включить на YouTube"
+    },
+    {
+      "id": "app",
+      "label": "Открыть приложение"
+    },
+    {
+      "id": "pause",
+      "label": "Пауза"
+    },
+    {
+      "id": "resume",
+      "label": "Продолжить"
+    },
+    {
+      "id": "home",
+      "label": "Домой"
+    },
+    {
+      "id": "back",
+      "label": "Назад"
+    },
+    {
+      "id": "volume-up",
+      "label": "Громче"
+    },
+    {
+      "id": "volume-down",
+      "label": "Тише"
+    },
+    {
+      "id": "youtube",
+      "label": "Открыть YouTube"
+    },
+    {
+      "id": "apps",
+      "label": "Приложения на ТВ"
+    },
+    {
+      "id": "status",
+      "label": "Статус ТВ"
+    },
+    {
+      "id": "connect",
+      "label": "Подключить ТВ"
+    }
+  ],
+  "homepage": "https://github.com/Chrisboshkent-wq/yajarvis-plugin-android-tv"
+}

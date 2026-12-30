@@ -1,0 +1,6 @@
+/target/
+/dist/
+/tools/
+*.tmp
+adbkey.pk8
+adbkey.pub
